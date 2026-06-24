@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Best Photographer Momento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+    <h1>Best VIDEOGRAPHER</h1>
+    <p>Model United Nations</p>
+    <h3>“Capturing Diplomacy, Creating Memories”</h3>
+</div>
+
+<!-- ⭐ ADD THIS BELOW THE CARD ⭐ -->
+<div class="player">
+    <input type="file" id="videoInput" accept="video/*" multiple>
+
+
+    <br><br>
+
+    <select id="videoList"></select>
+
+    <br><br>
+
+    <video id="videoPlayer" controls></video>
+</div>
+
+<script>
+    const input = document.getElementById('videoInput');
+    const list = document.getElementById('videoList');
+    const player = document.getElementById('videoPlayer');
+    let videoURLs = [];
+
+    input.addEventListener('change', function () {
+        list.innerHTML = "";
+        videoURLs = [];
+
+        [...this.files].forEach((file, index) => {
+            const url = URL.createObjectURL(file);
+            videoURLs.push(url);
+
+            const opt = document.createElement("option");
+            opt.value = index;
+            opt.textContent = file.name;
+            list.appendChild(opt);
+        });
+
+        // auto play first video
+        if (videoURLs.length > 0) {
+            player.src = videoURLs[0];
+            player.play();
+        }
+    });
+
+    list.addEventListener('change', function () {
+        player.src = videoURLs[this.value];
+        player.play();
+    });
+</script>
+
+
+    
+
+<<script>
+    const input = document.getElementById('videoInput');
+    const player = document.getElementById('videoPlayer');
+
+    input.addEventListener('change', function() {
+        const files = this.files;
+
+        if (files.length > 0) {
+            // Play the first file
+            player.src = URL.createObjectURL(files[0]);
+            player.play();
+        }
+    });
+</script>
+
+
+</body>
+</html>
